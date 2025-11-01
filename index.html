@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Minimalist Confidence — Sales Coach</title>
+  <meta name="description" content="Simplify Sales. Amplify Impact. Minimalist portfolio for a sales coach." />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --muted: #f6f7f8;
+      --line: #e6e6e6;
+      --text: #111216;
+      --muted-text: #6b7280;
+      --accent: #111216;
+    }
+
+    [data-theme='dark'] {
+      --bg: #111216;
+      --muted: #1f2024;
+      --line: #2d2f34;
+      --text: #f5f5f5;
+      --muted-text: #b0b0b5;
+      --accent: #f5f5f5;
+    }
+
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    * { box-sizing: border-box; }
+    .wrap { max-width: 1100px; margin: auto; padding: 1.5rem; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      border: 1px solid var(--line);
+    }
+
+    nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+    nav a { color: var(--muted-text); text-decoration: none; font-size: .9rem; }
+
+    .theme-toggle {
+      border: 1px solid var(--line);
+      padding: .4rem .7rem;
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      color: var(--text);
+      font-size: .9rem;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      min-height: 480px;
+    }
+
+    .hero-left {
+      flex: 1 1 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-left h1 {
+      font-size: 2.4rem;
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero-left p {
+      font-size: 1.1rem;
+      color: var(--muted-text);
+      margin-bottom: 1.5rem;
+      max-width: 500px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      padding: 0.9rem 1.4rem;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+    }
+
+    .hero-right {
+      flex: 1 1 380px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--muted);
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      padding: 1rem;
+      min-height: 480px;
+    }
+
+    .portrait {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      filter: drop-shadow(0px 4px 10px rgba(0,0,0,0.05));
+    }
+
+    /* SECTION STYLES */
+    section {
+      border-top: 1px solid var(--line);
+      padding-top: 2rem;
+      margin-top: 2rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .section-head h3 { margin: 0; }
+    .muted { color: var(--muted-text); }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .service, .post, .test-card, .profile-card {
+      border: 1px solid var(--line);
+      padding: 1rem;
+      border-radius: 10px;
+      background: transparent;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: .7rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+    }
+
+    textarea { resize: vertical; min-height: 100px; }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      color: var(--muted-text);
+      font-size: .9rem;
+    }
+
+    .wa-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: #25D366;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,.1);
+      color: white;
+      font-size: 24px;
+      text-decoration: none;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero { flex-direction: column; min-height: auto; }
+      .hero-right { min-height: auto; }
+      .hero-left h1 { font-size: 2rem; text-align: center; }
+      .hero-left p { text-align: center; margin: auto; }
+      .hero-actions { justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">MC</div>
+        <div>
+          <strong>Minimalist Confidence</strong><br><span class="muted">Sales Coach</span>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle">☾ Dark Mode</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Simplify Sales. Amplify Impact.</h1>
+        <p>A calm, clear approach to sales coaching — for professionals who prefer persuasion by clarity.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="bookNow()">Book a Session</button>
+          <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">See Services</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img class="portrait" src="GH-S.png" alt="Sales Coach Portrait">
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-head"><h3>About</h3><span class="muted">Clear thinking. Practical outcomes.</span></div>
+      <p>Hello — I&apos;m a sales coach who helps professionals refine how they communicate so they close more deals without pressure or gimmicks.</p>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="section-head"><h3>Services</h3></div>
+      <div class="row">
+        <div class="service"><h4>1:1 Coaching</h4><p>Personalized sessions focused on your real deals and follow-through plans.</p></div>
+        <div class="service"><h4>Group Mentorship</h4><p>Small cohorts with feedback, peer practice, and accountability meetings.</p></div>
+        <div class="service"><h4>Online Courses</h4><p>Self-paced suites that cover pitch architecture and objection handling.</p></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="section-head"><h3>Testimonials</h3></div>
+      <div class="row">
+        <div class="test-card"><p class="muted">"Helped me simplify my pitch — results followed."</p></div>
+        <div class="test-card"><p class="muted">"Strategic, calm, and precise. My close rate improved within weeks."</p></div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog">
+      <div class="section-head"><h3>Blog</h3></div>
+      <div class="row">
+        <div class="post"><h4>How simplifying your message wins more conversations</h4></div>
+        <div class="post"><h4>The three phrases that reduce objections</h4></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-head"><h3>Contact</h3></div>
+      <div class="contact-grid">
+        <form id="contactForm" onsubmit="handleContact(event)">
+          <input id="name" type="text" placeholder="Your name" required>
+          <input id="email" type="email" placeholder="Email" required>
+          <textarea id="message" placeholder="Your message" required></textarea>
+          <button class="btn-primary" type="submit">Send</button>
+          <div id="formStatus" class="muted" style="margin-top:.5rem"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Minimalist Confidence</div>
+      <div>Designed for clarity</div>
+    </footer>
+  </div>
+
+  <a href="https://wa.me/" class="wa-float" title="Chat on WhatsApp">💬</a>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      if (current === 'dark') {
+        document.documentElement.removeAttribute('data-theme');
+        themeToggle.textContent = '☾ Dark Mode';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeToggle.textContent = '☀ Light Mode';
+      }
+    });
+
+    function handleContact(e) {
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      status.textContent = 'Sending...';
+      setTimeout(() => status.textContent = 'Thanks — your message has been sent.', 700);
+      e.target.reset();
+    }
+
+    function bookNow() {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
